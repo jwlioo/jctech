@@ -1117,7 +1117,7 @@ main > section.technology-capabilities.technology-capabilities--bento { display:
   .mobile-menu-toggle { display: inline-grid; width: 44px; height: 44px; place-items: center; }
   .mobile-navigation { padding-inline: 20px; }
   .hero-section--blue { padding: 44px clamp(20px, 5vw, 40px) 34px; }
-  .hero-layout--blue { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 18px 0 0; }
+  .hero-layout--blue { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px 0 0; }
   .hero-section--blue .hero-copy { max-width: 760px; }
   .hero-section--blue .hero-copy h1 { max-width: 100%; font-size: clamp(62px, 10vw, 96px); letter-spacing: -.065em; }
   .hero-section--blue .hero-intro { max-width: 620px; margin-left: 0; }
@@ -1148,12 +1148,14 @@ main > section.technology-capabilities.technology-capabilities--bento { display:
   .hero-section--blue .hero-intro p { max-width: 560px; font-size: 15px; line-height: 1.65; }
   .hero-section--blue .hero-actions--blue { margin: 20px 0 0; gap: 10px; }
   .hero-section--blue .hero-actions--blue .primary-link { width: auto; min-width: 224px; min-height: 52px; }
-  .hero-section--blue .hero-visual { height: clamp(315px, 88vw, 390px); margin-top: 0; }
-  .hero-section--blue .hero-phone { left: auto; bottom: auto; width: 100%; }
-  .hero-section--blue .phone-figure--3d { width: clamp(220px, 64vw, 250px); }
+  .hero-section--blue .hero-visual { height: auto; min-height: 458px; margin-top: 0; padding: 12px 0 34px; }
+  .hero-section--blue .hero-phone { left: auto; bottom: auto; width: 100%; transform: none; }
+  .hero-section--blue .hero-phone::before { width: min(290px, 84vw); height: 380px; transform: translate(-50%, -50%) rotate(-14deg); animation-name: phone-orbit-rotate-mobile; }
+  .hero-section--blue .phone-figure--3d { width: clamp(238px, 68vw, 265px); }
   .hero-section--blue .phone-figure--3d .phone-stage { padding: 4px 8px 14px; }
-  .hero-section--blue .phone-figure--3d .phone-chat { height: 190px; min-height: 190px; max-height: 190px; }
-  .hero-section--blue .phone-pose { transform: perspective(1000px) translate3d(var(--phone-move-x, 0px), var(--phone-move-y, 0px), 0) rotateX(var(--phone-tilt-x, 0deg)) rotateY(calc(-4deg + var(--phone-tilt-y, 0deg))) rotateZ(-1deg); }
+  .hero-section--blue .phone-figure--3d .phone-chat { height: clamp(228px, 64vw, 250px); min-height: clamp(228px, 64vw, 250px); max-height: clamp(228px, 64vw, 250px); }
+  .hero-section--blue .phone-pose { transform: perspective(1000px) translate3d(var(--phone-move-x, 0px), var(--phone-move-y, 0px), 0) rotateX(var(--phone-tilt-x, 0deg)) rotateY(calc(-4deg + var(--phone-tilt-y, 0deg))) rotateZ(1deg); }
+  @keyframes phone-orbit-rotate-mobile { to { transform: translate(-50%, -50%) rotate(346deg); } }
   .products-section--blue { padding: 54px 20px !important; }
   .products-heading--blue { margin-bottom: 27px; }
   .products-heading--blue h2 { font-size: clamp(30px, 7.4vw, 40px); letter-spacing: -.045em; }
@@ -1202,9 +1204,9 @@ main > section.technology-capabilities.technology-capabilities--bento { display:
   .hero-section--blue .hero-copy h1 { font-size: clamp(53px, 13vw, 64px); }
   .hero-section--blue .hero-intro p { font-size: 14px; }
   .hero-section--blue .hero-actions--blue .primary-link { width: 100%; }
-  .hero-section--blue .hero-visual { height: 320px; }
-  .hero-section--blue .phone-figure--3d { width: min(232px, 72vw); }
-  .hero-section--blue .phone-figure--3d .phone-chat { height: 178px; min-height: 178px; max-height: 178px; }
+  .hero-section--blue .hero-visual { min-height: 450px; }
+  .hero-section--blue .phone-figure--3d { width: clamp(232px, 70vw, 260px); }
+  .hero-section--blue .phone-figure--3d .phone-chat { height: clamp(220px, 62vw, 242px); min-height: clamp(220px, 62vw, 242px); max-height: clamp(220px, 62vw, 242px); }
   .products-section--blue, .cortex-demo-section, .process-section { padding-right: 18px !important; padding-left: 18px !important; }
   .product-card, .product-card--cortex { padding: 18px; border-radius: 17px; }
   .product-card h3 { font-size: 23px; }
@@ -1217,6 +1219,10 @@ main > section.technology-capabilities.technology-capabilities--bento { display:
   .brand-mark { width: 132px; }
   .hero-section--blue .hero-copy h1 { font-size: 50px; }
   .hero-section--blue .hero-rotating-line { font-size: 22px; }
+  .hero-section--blue .hero-visual { min-height: 420px; }
+  .hero-section--blue .phone-figure--3d { width: min(224px, 78vw); }
+  .hero-section--blue .phone-figure--3d .phone-chat { height: 218px; min-height: 218px; max-height: 218px; }
+  .hero-section--blue .hero-phone::before { width: 255px; height: 350px; }
   .product-card, .product-card--cortex { padding: 16px; }
   .agent-picker button { gap: 5px; padding-inline: 5px; font-size: 9px; }
 }
