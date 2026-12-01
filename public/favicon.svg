@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>JC Tech</title>
-  <rect width="64" height="64" rx="15" fill="#24241f"/>
-  <path d="M11 20h12v22a6 6 0 0 1-12 0" fill="none" stroke="#f3f0e8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M52 23c-3-3-7-4-11-2-5 2-8 7-8 12s3 10 8 12c4 2 8 1 11-2" fill="none" stroke="#f3f0e8" stroke-width="5.5" stroke-linecap="round"/>
-  <circle cx="51" cy="14" r="4.5" fill="#c86242"/>
+  <title>JBX Tecnologia Digital</title>
+  <defs><linearGradient id="jbx" x1="8" x2="57" y1="12" y2="52" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".48" stop-color="#fff"/><stop offset=".49" stop-color="#16bfff"/><stop offset="1" stop-color="#0782ed"/></linearGradient></defs>
+  <rect width="64" height="64" rx="12" fill="#030b1b"/>
+  <text x="32" y="42" fill="url(#jbx)" font-family="Arial,sans-serif" font-size="24" font-style="italic" font-weight="800" letter-spacing="-2" text-anchor="middle">JBX</text>
+  <path d="M8 52h48" stroke="#16bfff" stroke-width="1.5" opacity=".85"/>
 </svg>

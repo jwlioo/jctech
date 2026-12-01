@@ -1,41 +1,73 @@
-import { MetaIntegration } from "@/components/MetaIntegration";
-import { ArrowUpRight } from "lucide-react";
-import { AnimatedPhone } from "@/components/AnimatedPhone";
-import type { Product } from "@/data/products";
+import { useEffect, useRef } from "react";
+import { animate, stagger } from "animejs";
+import { ArrowUpRight, Bot, Database, MessageSquareText, ShieldCheck } from "lucide-react";
 import { products } from "@/data/products";
+import { eventMessage, whatsappLink } from "@/lib/contact";
 
-export function ProductsSection({ compact = false }: { compact?: boolean }) {
+const productIcons = {
+  starter: ShieldCheck,
+  pro: Database,
+  cortex: Bot,
+};
+
+export function ProductsSection() {
+  const cardsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = cardsRef.current;
+    const cards = container?.querySelectorAll<HTMLElement>(".product-card");
+    if (!container || !cards?.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      animate(cards, { opacity: [0, 1], translateY: [26, 0], delay: stagger(110), duration: 620, ease: "out(3)" });
+      observer.disconnect();
+    }, { threshold: 0.15 });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
   if (!products.length) return null;
+
   return (
-    <section id="produtos" className="products-section" aria-labelledby="products-title">
+    <section id="produtos" className="products-section products-section--blue" aria-labelledby="products-title">
       <div className="products-container">
-        <div className="products-heading"><span className="eyebrow">NOSSOS PRODUTOS</span><div><h2 id="products-title">Ferramentas para o seu<br /><em>próximo movimento.</em></h2><p>Conheça as plataformas que levamos para o dia a dia do seu negócio.</p></div></div>
-        <div className="products-list">
-          {products.map(product => <ProductCard product={product} compact={compact} key={product.id} />)}
+        <div className="products-heading products-heading--blue">
+          <span className="eyebrow">PLATAFORMAS IMPLANTADAS PELA JBX</span>
+          <div>
+            <h2 id="products-title">Escolha pelo que sua equipe precisa <em>resolver agora.</em></h2>
+            <p>Atendimento na infraestrutura da empresa, CRM para acompanhar oportunidades ou agentes para tarefas específicas. A JBX ajuda a avaliar o caminho e conduzir a implantação.</p>
+          </div>
         </div>
+        <div className="product-cards" ref={cardsRef}>
+          {products.map((product) => {
+            const Icon = productIcons[product.id as keyof typeof productIcons] ?? MessageSquareText;
+            return (
+              <article className={`product-card product-card--${product.id}`} id={`product-${product.id}`} aria-labelledby={`product-title-${product.id}`} key={product.id}>
+                <div className="product-card-top">
+                  <span className="product-card-icon"><Icon size={22} aria-hidden="true" /></span>
+                  <span className="product-card-category">{product.category}</span>
+                </div>
+                <h3 id={`product-title-${product.id}`}>{product.name}</h3>
+                <p className="product-card-tagline">{product.tagline}</p>
+                <p className="product-card-description">{product.description}</p>
+                <div className="product-card-audience"><strong>Ideal para</strong><span>{product.audience}</span></div>
+                <ul className="product-card-features">
+                  {product.features.map((feature) => (
+                    <li key={feature.title}><strong>{feature.title}</strong><span>{feature.description}</span></li>
+                  ))}
+                </ul>
+                <div className="product-tags" aria-label="Principais capacidades">
+                  {product.channels.map((channel) => <span key={channel}>{channel}</span>)}
+                </div>
+                <a className="product-card-cta" href={whatsappLink(eventMessage(product.name))} target="_blank" rel="noopener noreferrer">
+                  {product.cta}<ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              </article>
+            );
+          })}
+        </div>
+        <p className="products-note">Funcionalidades, integrações e requisitos de infraestrutura são validados em cada projeto. A instalação local, por si só, não garante conformidade com a LGPD; isso também depende dos processos e das configurações adotadas.</p>
       </div>
     </section>
-  );
-}
-
-function ProductCard({ product, compact }: { product: Product; compact: boolean }) {
-  return (
-            <article className="product-feature" aria-labelledby={`product-${product.id}`}>
-              <div className="product-information">
-                <h3 id={`product-${product.id}`} className="product-name">{product.logo ? <><img className="product-logo" src={product.logo.src} alt={product.logo.alt} loading="lazy" /><span className="sr-only">{product.name}</span></> : product.name}</h3>
-                <p className="product-tagline">{product.tagline}</p>
-                <p className="product-description">{product.description}</p>
-                {product.officialWhatsApp && <MetaIntegration compact />}
-                {!compact && <ul className="product-features">{product.features.map((feature) => <li key={feature.title}><strong>{feature.title}</strong><p>{feature.description}</p></li>)}</ul>}
-                <div className="product-actions">
-                  <a className="primary-link" href={product.cta.href} data-product={product.name} aria-label={product.cta.label}>Quero conhecer<ArrowUpRight size={17} /></a>
-                </div>
-              </div>
-              {product.preview === "conversation" ? <div className="product-phone-preview" id={`demo-${product.id}`}><AnimatedPhone title={product.name} /></div> : <div className="product-editorial" aria-label={`${product.name}: ${product.channels.join(", ")}`}>
-                <div className="product-editorial-top"><span>{product.name} / JC Tech</span><ArrowUpRight size={25} aria-hidden="true" /></div>
-                <p className="product-statement">{product.statement.map((line) => <span key={line}>{line}</span>)}</p>
-                <div className="product-editorial-bottom"><span>SEUS CANAIS, MAIS PRÓXIMOS.</span><ul>{product.channels.map((channel) => <li key={channel}>{channel}</li>)}</ul></div>
-              </div>}
-            </article>
   );
 }

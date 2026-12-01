@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { scrollToSection } from "@/lib/scroll";
 
 import appCss from "../styles.css?url";
+import brandCss from "../styles/brand-blue.css?url";
 
 function NotFoundComponent() {
   return (
@@ -32,11 +33,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "JC Tech" },
-      { name: "description", content: "IA + WhatsApp, CRM Intelligence, automações e sites profissionais." },
-      { name: "author", content: "JC Tech" },
-      { property: "og:title", content: "JC Tech" },
-      { property: "og:description", content: "IA + WhatsApp, CRM Intelligence, automações e sites profissionais." },
+      { title: "JBX Tecnologia Digital | Atendimento e vendas organizados" },
+      { name: "description", content: "Organize o atendimento, as conversas e as oportunidades da sua empresa com plataformas e implantação acompanhada pela JBX." },
+      { name: "author", content: "JBX Tecnologia Digital" },
+      { property: "og:title", content: "JBX Tecnologia Digital | Atendimento e vendas organizados" },
+      { property: "og:description", content: "Plataformas de atendimento, CRM e agentes implantadas de acordo com a operação de cada empresa." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -50,6 +51,10 @@ export const Route = createRootRoute({
       {
         rel: "stylesheet",
         href: appCss,
+      },
+      {
+        rel: "stylesheet",
+        href: brandCss,
       },
     ],
   }),
@@ -79,7 +84,7 @@ function RootComponent() {
       if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
       const hash = anchor?.getAttribute("href");
-      if (!hash || hash === "#" || hash === "#contato" || anchor?.hasAttribute("download") || (anchor?.target && anchor.target !== "_self")) return;
+      if (!hash || hash === "#" || anchor?.hasAttribute("download") || (anchor?.target && anchor.target !== "_self")) return;
       let target: HTMLElement | null;
       try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
       if (!target) return;

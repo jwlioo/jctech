@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { BatteryFull, Signal, Wifi, Check, ChevronLeft, MoreHorizontal, Pause, Play, Plus, Send } from "lucide-react";
+import { BatteryFull, Signal, Wifi, Check, ChevronLeft, MoreHorizontal, Plus, Send } from "lucide-react";
 
 const messages = [
   { from: "client", text: "Oi! Quero organizar o atendimento da minha empresa.", time: "10:32" },
@@ -11,15 +11,42 @@ const messages = [
 ];
 
 export function AnimatedPhone({ title = "Intelligence" }: { title?: string }) {
-  const figure = useRef<HTMLElement>(null);
+  const phoneRef = useRef<HTMLElement | null>(null);
   const chat = useRef<HTMLDivElement>(null);
   const chatContent = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
-  const [paused, setPaused] = useState(false);
   const [count, setCount] = useState(1);
   const [typing, setTyping] = useState(false);
-  const running = visible && pageVisible && !paused;
+  const running = visible && pageVisible;
+
+  useEffect(() => {
+    const phone = phoneRef.current;
+    const pose = phone?.querySelector<HTMLElement>(".phone-pose");
+    if (!phone || !pose) return;
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      const bounds = phone.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      pose.style.setProperty("--phone-move-x", `${(x * 5).toFixed(1)}px`);
+      pose.style.setProperty("--phone-move-y", `${(y * 5).toFixed(1)}px`);
+      pose.style.setProperty("--phone-tilt-x", `${(-y * 3).toFixed(1)}deg`);
+      pose.style.setProperty("--phone-tilt-y", `${(x * 5).toFixed(1)}deg`);
+    };
+    const onPointerLeave = () => {
+      pose.style.setProperty("--phone-move-x", "0px");
+      pose.style.setProperty("--phone-move-y", "0px");
+      pose.style.setProperty("--phone-tilt-x", "0deg");
+      pose.style.setProperty("--phone-tilt-y", "0deg");
+    };
+    phone.addEventListener("pointermove", onPointerMove);
+    phone.addEventListener("pointerleave", onPointerLeave);
+    return () => {
+      phone.removeEventListener("pointermove", onPointerMove);
+      phone.removeEventListener("pointerleave", onPointerLeave);
+    };
+  }, []);
 
   useEffect(() => {
     const resetConversation = () => {
@@ -83,7 +110,7 @@ export function AnimatedPhone({ title = "Intelligence" }: { title?: string }) {
     return () => { observer?.disconnect(); cancelAnimationFrame(frame); };
   }, [count, typing]);
 
-  return <figure ref={figure} className="phone-figure phone-figure--3d" data-running={running}>
+  return <figure ref={phoneRef} className="phone-figure phone-figure--3d" data-running={running}>
     <div className="phone-stage"><div className="phone-hover"><div className="phone-pose"><div className="demo-phone">
       <div className="phone-status"><span>9:41</span><span className="phone-status-icons" aria-hidden="true"><Signal size={14} strokeWidth={2.5} /><Wifi size={14} strokeWidth={2.5} /><BatteryFull size={20} strokeWidth={2} /></span></div>
       <div className="phone-contact"><ChevronLeft size={18} aria-hidden="true" /><div className="phone-avatar">i</div><div><strong>{title}</strong><small>{typing ? "IA digitando…" : "Assistente de IA"}</small></div><MoreHorizontal size={18} aria-hidden="true" /></div>
@@ -94,6 +121,5 @@ export function AnimatedPhone({ title = "Intelligence" }: { title?: string }) {
       <div className="phone-input" aria-hidden="true"><Plus size={16} /><span>Mensagem</span><Send size={14} /></div><div className="phone-home" aria-hidden="true" />
     </div></div></div></div>
     <ol className="sr-only" aria-label="Exemplo ilustrativo de conversa com IA">{messages.map((message, index) => <li key={index}>{message.from === "team" ? "Assistente de IA" : "Cliente"}: {message.text}</li>)}</ol>
-    <figcaption><span>Conversa ilustrativa · dados fictícios.</span><button className="phone-motion-control" type="button" onClick={() => setPaused(!paused)} aria-label={paused ? "Retomar demonstração do celular" : "Pausar demonstração do celular"} aria-pressed={paused}>{paused ? <Play size={12} /> : <Pause size={12} />}</button></figcaption>
   </figure>;
 }

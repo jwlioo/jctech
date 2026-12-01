@@ -53,25 +53,25 @@
 
 :root {
   --radius: 0.75rem;
-  --background: #f3f0e8;
-  --foreground: #24241f;
-  --card: #ece8de;
-  --card-foreground: #24241f;
-  --popover: #f8f6ef;
-  --popover-foreground: #24241f;
-  --primary: #a83d25;
-  --primary-foreground: #fffaf2;
-  --secondary: #e5dfd2;
-  --secondary-foreground: #24241f;
-  --muted: #e5dfd2;
-  --muted-foreground: #66665b;
-  --accent: #e6dfd1;
-  --accent-foreground: #24241f;
+  --background: #f5f8fd;
+  --foreground: #12233d;
+  --card: #ffffff;
+  --card-foreground: #12233d;
+  --popover: #ffffff;
+  --popover-foreground: #12233d;
+  --primary: #0782ed;
+  --primary-foreground: #ffffff;
+  --secondary: #e9f1fc;
+  --secondary-foreground: #12233d;
+  --muted: #edf3fb;
+  --muted-foreground: #5e6f87;
+  --accent: #dceaff;
+  --accent-foreground: #12233d;
   --destructive: oklch(0.60 0.24 27);
   --destructive-foreground: oklch(0.95 0.01 260);
-  --border: #d3cfc2;
-  --input: #fffdf8;
-  --ring: #a83d25;
+  --border: #d8e3f1;
+  --input: #ffffff;
+  --ring: #0782ed;
   --chart-1: oklch(0.75 0.18 195);
   --chart-2: oklch(0.70 0.15 160);
   --chart-3: oklch(0.65 0.20 280);
@@ -85,10 +85,12 @@
   --sidebar-accent-foreground: oklch(0.95 0.01 260);
   --sidebar-border: oklch(0.28 0.02 260);
   --sidebar-ring: oklch(0.75 0.18 195);
-  --glow: #a83d25;
-  --glow-foreground: #fffaf2;
-  --surface: #ece8de;
-  --surface-foreground: #393a31;
+  --glow: #0782ed;
+  --glow-foreground: #ffffff;
+  --surface: #eaf1fb;
+  --surface-foreground: #344963;
+  scrollbar-color: #9cb6d7 #edf3fb;
+  scrollbar-width: thin;
 }
 
 @layer base {

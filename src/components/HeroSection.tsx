@@ -1,24 +1,78 @@
-import { ArrowUpRight, ArrowDown } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { animate, stagger } from "animejs";
+import { AnimatedPhone } from "@/components/AnimatedPhone";
+
+const rotatingPhrases = ["sua empresa", "seu atendimento", "seu time"];
 
 export function HeroSection() {
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const phraseRef = useRef<HTMLSpanElement>(null);
+  const [phraseIndex, setPhraseIndex] = useState(0);
+
+  useEffect(() => {
+    const headline = headlineRef.current;
+    if (!headline || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const copy = headline.closest(".hero-copy");
+    const phone = headline.closest(".hero-layout")?.querySelector(".hero-visual");
+    if (copy) animate(copy, { opacity: [0, 1], translateX: [-34, 0], duration: 850, ease: "out(4)" });
+    if (phone) animate(phone, { opacity: [0, 1], translateY: [38, 0], scale: [.96, 1], delay: 160, duration: 1050, ease: "out(4)" });
+    animate(headline.querySelectorAll(".hero-title-letter"), {
+      opacity: [0, 1],
+      translateY: [".42em", "0em"],
+      rotateX: ["-45deg", "0deg"],
+      delay: stagger(48),
+      duration: 680,
+      ease: "out(4)",
+    });
+  }, []);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let active = true;
+    let timer = 0;
+    const showNext = () => {
+      timer = window.setTimeout(() => {
+        const current = phraseRef.current;
+        if (!current) return;
+        animate(current, {
+          opacity: [1, 0], translateY: [0, -9], duration: 220, ease: "in(2)",
+          onComplete: () => {
+            if (!active) return;
+            setPhraseIndex((index) => (index + 1) % rotatingPhrases.length);
+            requestAnimationFrame(() => {
+              if (!active || !phraseRef.current) return;
+              animate(phraseRef.current, {
+                opacity: [0, 1], translateY: [10, 0], duration: 420, ease: "out(3)", onComplete: showNext,
+              });
+            });
+          },
+        });
+      }, 2500);
+    };
+    showNext();
+    return () => { active = false; window.clearTimeout(timer); };
+  }, []);
+
   return (
-    <section className="hero-section" aria-labelledby="hero-title">
-      <div className="hero-masthead"><span>JC Tech</span><span>ESTRATÉGIA, AUTOMAÇÃO & PRESENÇA DIGITAL</span><span>SOROCABA · BRASIL</span></div>
-      <div className="hero-layout">
+    <section className="hero-section hero-section--blue" aria-labelledby="hero-title">
+      <div className="hero-layout hero-layout--blue">
         <div className="hero-copy">
-          <p className="eyebrow">TECNOLOGIA COM UM LADO HUMANO.</p>
-          <h1 id="hero-title">Seu negócio.<br />Um novo<br /><em>movimento.</em></h1>
-          <div className="hero-intro"><span className="editorial-index">↳</span><p>Menos complicação na rotina. Mais espaço para crescer. Criamos automações, experiências digitais e soluções de IA que fazem sentido para você.</p></div>
-          <div className="hero-actions"><a className="primary-link" href="#contato">Vamos conversar <ArrowUpRight size={18} /></a><a className="secondary-link" href="#produtos">Conheça o Intelligence <ArrowDown size={16} /></a></div>
+          <h1 id="hero-title" ref={headlineRef} aria-label="Acelere.">
+            {Array.from("Acelere.").map((letter, index) => (
+              <span className="hero-title-letter" aria-hidden="true" key={`${letter}-${index}`}>{letter}</span>
+            ))}
+          </h1>
+          <p className="hero-rotating-line" aria-label="Sua empresa, seu atendimento ou seu time">
+            <span ref={phraseRef} aria-hidden="true"><span className="hero-rotating-word" key={phraseIndex}>{rotatingPhrases[phraseIndex]}</span></span>
+          </p>
+          <div className="hero-intro">
+            <p>Atendimento e vendas no ritmo do seu negócio. Conecte conversas, oportunidades e automações em uma operação que acompanha a sua equipe.</p>
+          </div>
         </div>
-        <aside className="editorial-poster" aria-label="Abra espaço para o próximo passo do seu negócio">
-          <div className="poster-top"><span>IDEIAS QUE SAEM DO PAPEL.</span><ArrowUpRight size={27} /></div>
-          <div className="poster-art" aria-hidden="true"><div className="poster-arch" /><span className="poster-circle" /><div className="poster-step" /></div>
-          <p>Abra espaço<br />para o <em>próximo.</em></p>
-          <div className="poster-bottom"><span>PENSAR. CONECTAR. TRANSFORMAR.</span><span>01 / JC</span></div>
+        <aside className="hero-visual" aria-label="Demonstração interativa do atendimento no celular">
+          <div className="hero-phone"><AnimatedPhone title="Intelligence" /></div>
         </aside>
       </div>
-      <div className="hero-bottom"><span>BOAS CONVERSAS SE TRANSFORMAM EM GRANDES PROJETOS.</span><a href="#solucoes">Role para descobrir ↓</a></div>
     </section>
   );
 }

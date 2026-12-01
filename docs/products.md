@@ -1,36 +1,29 @@
-# Site JC Tech
+# Site JBX Tecnologia Digital
 
-## Estrutura
+## Posicionamento e público
 
-A página inicial reúne proposta, visão dos serviços, produtos, implantação, equipe, marcas e contato. A antiga página de Soluções foi removida a pedido do proprietário. Os links internos têm rolagem com aceleração e desaceleração, respeitam movimento reduzido e descontam a altura da navegação fixa.
+A página apresenta a JBX Tecnologia Digital como parceira de implantação e suporte de plataformas de atendimento, CRM e automação. O objetivo principal é ajudar empresas que atendem pelo WhatsApp a reconhecer qual opção combina com a necessidade da operação e iniciar uma conversa pelo WhatsApp empresarial.
 
-## Catálogo escalável
+O guia de soluções recomenda um caminho conforme o desafio selecionado; é uma interação local do site, não um agente de IA conectado. A demonstração do Cortex é ilustrativa e não se conecta aos canais nem aos dados dos visitantes. A página usa a identidade JBX; logos de clientes e terceiros ficam fora da comunicação até haver autorização confirmada.
 
-Os produtos são definidos em `src/data/products.ts` e renderizados por `ProductsSection`. Para acrescentar um produto, adicione uma entrada com ID único, nome, categoria, descrição, canais, recursos e chamada de contato. O campo opcional `logo` recebe `{ src: "/products/intelligence.png", alt: "Intelligence" }`; a imagem deve ficar em `public/products/`. O nome em texto é usado enquanto a imagem não está disponível.
+## Portfólio Intelligence
 
-`preview: "conversation"` ativa o celular ilustrativo. `officialWhatsApp: true` exibe a identificação da integração com a API oficial da Meta apenas nos produtos que oferecem esse recurso.
+Os produtos são definidos em `src/data/products.ts` e renderizados por `ProductsSection`. Cada entrada usa `id`, `name`, `category`, `tagline`, `description`, `audience`, `features`, `channels` e `cta`.
 
-## Intelligence
+- **Intelligence Starter:** atendimento instalado na infraestrutura da própria empresa, com foco em controle e governança dos dados. A adequação à LGPD depende também dos processos e das configurações adotadas.
+- **Intelligence Pro:** CRM e relacionamento com clientes para organizar histórico, oportunidades, responsáveis e follow-up.
+- **Intelligence Cortex:** plataforma de agentes para campanhas, YouTube, cobranças e documentação, em canais como WhatsApp e site. Pode usar IA local ou um provedor escolhido. O agente Detect analisa como IA e atendentes estão atuando no WhatsApp.
 
-Nome white label fornecido pelo proprietário, baseado na HelenaCRM. Não foram utilizados preços ou métricas da Helena como se fossem da JC Tech.
+As descrições acima refletem o escopo informado pelo proprietário. Não inserir preços, métricas ou garantias de desempenho sem confirmação. A comunicação pública deve explicar capacidades e resultados para o cliente sem afirmar que a plataforma-base foi desenvolvida integralmente pela JBX.
 
-Fontes consultadas em 25/10/2026:
-- https://www.helenacrm.com/
-- https://www.helenacrm.com/seja-parceiro
-- https://docs.flw.chat/guide/documentacao/apps/sequencia
-- https://docs.flw.chat/guide/documentacao/crm
+## Contato e eventos
 
-## Demonstração e contato
-
-O celular usa perspectiva em CSS, flutuação, mensagens sequenciais e três pontos animados durante a digitação da IA. É uma demonstração com dados fictícios. Os temporizadores e a flutuação param fora da área visível, em abas ocultas ou por pausa manual. A preferência de movimento reduzido desativa os efeitos visuais, sem saltar a sequência para a última mensagem. No mobile, “Quero conhecer” aparece abaixo do celular.
-
-O formulário abre somente por interação. Ele prepara uma mensagem e abre o WhatsApp para o visitante enviar. Não registra dados em um CRM e não envia mensagens automaticamente.
+`src/lib/contact.ts` centraliza o WhatsApp empresarial e prepara mensagens de contato com contexto do site e do produto. A primeira dobra convida quem veio de um evento a informar isso na conversa. O visitante é quem envia a mensagem no WhatsApp; o site não registra o formulário em um CRM.
 
 ## Identidade e execução
 
-O título da aba é JC Tech e o ícone está em `public/favicon.svg`. Fontes são locais em `public/fonts/`. As fontes das logos estão em `public/brands/SOURCES.md`; o símbolo da Meta foi obtido em https://cdn.simpleicons.org/meta/0866FF .
+A identidade visual usa o logo JBX como referência, com azul-marinho quase preto, azul elétrico, ciano e superfícies claras. O hero usa uma mensagem comercial direta, CTA azul sólido com texto branco e a projeção 3D mantida à direita, com rede Three.js animada pelo GSAP. O guia de solução e a demonstração ilustrativa do Cortex explicam casos de uso. `DESIGN.md` descreve as decisões duráveis; `src/styles.css` contém os tokens semânticos e `src/styles/brand-blue.css` aplica a identidade à landing page.
+
+O título e a descrição da página ficam em `src/routes/index.tsx` e `src/routes/__root.tsx`. O ícone fica em `public/favicon.svg`. As logos e suas fontes estão em `public/brands/SOURCES.md`.
 
 Desenvolvimento local: `npm install` e `npm run dev`.
-Validação: `npx tsc --noEmit` e `npm run build`.
-
-A demonstração só inicia quando pelo menos 25% da tela do celular estiver visível. Ao sair completamente da área visível ou voltar à aba, retorna à primeira mensagem. Após a última resposta, aguarda 3,5 segundos e reinicia no topo. A rolagem interna é atualizada diretamente, sem depender da frequência de animação do navegador.
