@@ -24,6 +24,13 @@ const cases = [
   { area: "IA · CRM · ESTOQUE", title: "Agente com fotos e consulta de estoque", description: "Conectei agentes ao estoque para consultar veículos e equipamentos, enviar fotos e organizar os contatos com CRM, etiquetas e follow-ups.", result: "Estoque + CRM", detail: "produtos e relacionamento conectados", tags: ["Fotos de produtos", "Follow-up"] },
 ];
 
+const academicProjects = [
+  { name: "Aplicação de notas", stack: "DESENVOLVIMENTO WEB", description: "Exercício de aula com uma interface para criar notas com título e texto, explorando formulários e a comunicação entre interface e API.", repository: "https://github.com/jwlioo/Express-frontend-aula05", demo: "https://express-aula05-backend.vercel.app/" },
+  { name: "Calculadora em Vue", stack: "VUE · JAVASCRIPT", description: "Projeto de aula para praticar componentes, estado reativo e eventos no Vue, com operações matemáticas básicas e tratamento de erros na interface.", repository: "https://github.com/jwlioo/projeto_vue", demo: "https://projetovue-rho.vercel.app/" },
+  { name: "Controle de equipamentos", stack: "C# · .NET · React · TypeScript", description: "Projeto desenvolvido nas aulas da faculdade para estudar C# e a construção de APIs. Reúne cadastro de equipamentos, responsáveis, histórico e acompanhamento de garantias.", repository: "https://github.com/jwlioo/Controle-Equipamentos", demo: null },
+  { name: "Autenticação e cadastro de produtos", stack: "C# · ASP.NET Core · React", description: "Desafio acadêmico para praticar C#, organização do backend e integração com o frontend. Inclui cadastro de usuários, login e operações de produtos com autenticação.", repository: "https://github.com/jwlioo/Certificacoes-desafio1", demo: null },
+];
+
 function PortfolioPage() {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -44,7 +51,7 @@ function PortfolioPage() {
             observer?.unobserve(entry.target);
           });
         }, { threshold: .08 });
-        element.querySelectorAll(".folio-case").forEach(card => observer?.observe(card));
+        element.querySelectorAll(".folio-case, .folio-study").forEach(card => observer?.observe(card));
       }, element);
       revert = () => context.revert();
     });
@@ -62,6 +69,19 @@ function PortfolioPage() {
           <div className="folio-case-body"><h3>{item.title}</h3><span className="folio-contribution-label">O QUE DESENVOLVI</span><p className="folio-description">{item.description}</p></div>
           <div className="folio-outcome"><span className="folio-outcome-label">{[0, 1, 3].includes(index) ? "RESULTADO" : "ENTREGA"}</span><strong>{item.result}</strong><span>{item.detail}</span></div>
         </article>)}</div><p className="folio-note">Por confidencialidade com os clientes da HGTX, não posso divulgar seus nomes, os projetos completos, códigos ou dados internos. Os cases acima são resumos anônimos da minha participação nesses trabalhos. Os resultados apresentados foram informados por mim.</p></section>
+        <section className="folio-studies" aria-labelledby="folio-studies-title">
+          <div className="folio-studies-heading"><p className="folio-studies-eyebrow">FORMAÇÃO & EXPERIMENTAÇÃO</p><h2 id="folio-studies-title">Da aula à aplicação.</h2><p className="folio-studies-subtitle">Projetos da faculdade · 04 estudos com código público</p></div>
+          <p className="folio-studies-intro">Aplicações desenvolvidas nas aulas para explorar linguagens e colocar os conceitos em prática. Nos projetos em C#, o foco é aprofundar o estudo da linguagem, das APIs e da integração entre sistemas.</p>
+          <div className="folio-study-grid">{academicProjects.map(project => <article className="folio-study" key={project.repository}>
+            <p className="folio-study-stack">{project.stack}</p>
+            <h3>{project.name}</h3>
+            <p className="folio-study-description">{project.description}</p>
+            <div className="folio-study-links">
+              {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Abrir aplicação: ${project.name}`}>Ver aplicação<ArrowUpRight size={14} aria-hidden="true" /></a>}
+              <a href={project.repository} target="_blank" rel="noopener noreferrer" aria-label={`Ver código de ${project.name} no GitHub`}><Github size={15} aria-hidden="true" />Ver código<ArrowUpRight size={14} aria-hidden="true" /></a>
+            </div>
+          </article>)}</div>
+        </section>
       </main>
       <div className="folio-bottom"><span>Júlio Botaccio</span><span>Portfólio pessoal</span></div>
     </div>

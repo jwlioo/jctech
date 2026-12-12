@@ -106,3 +106,24 @@
   .portfolio-page .folio-case h3 { font-size: 23px; }
 }
 @media(prefers-reduced-motion:reduce) { .portfolio-page .folio-case:hover { transform: none; } }
+
+.portfolio-page .folio-main > section.folio-studies { margin: 76px 0 0; padding: 46px 0 0; border-top: 1px solid #78876b; background: #151816 !important; }
+.portfolio-page .folio-studies-heading { margin-bottom: 24px; }
+.portfolio-page .folio-studies-eyebrow { margin: 0 0 17px; font-size: 10px; letter-spacing: 1.6px; color: #bbcdb0; }
+.portfolio-page .folio-studies-heading h2 { margin: 0; color: #f0f3eb; font: 500 clamp(32px,4vw,46px)/1.15 'DM Sans',Arial,sans-serif; letter-spacing: -1.5px; }
+.portfolio-page .folio-studies-subtitle { margin: 14px 0 0; color: #bbc7b2; font-size: 12px; line-height: 1.7; }
+.portfolio-page .folio-studies-intro { max-width: 730px; margin: 0 0 28px; color: #afb8a9; font-size: 13px; line-height: 1.9; }
+.portfolio-page .folio-study-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.portfolio-page .folio-study { min-width: 0; display: flex; flex-direction: column; padding: 28px; border: 1px solid #3c4637; border-radius: 10px; background: #1d231d; }
+.portfolio-page .folio-study-stack { margin: 0 0 16px; color: #a8ba9b; font-size: 9px; line-height: 1.7; letter-spacing: 1px; }
+.portfolio-page .folio-study h3 { margin: 0 0 16px; font: 500 23px/1.25 'DM Sans',Arial,sans-serif; letter-spacing: -.6px; color: #ecf0e8; }
+.portfolio-page .folio-study-description { margin: 0 0 26px; color: #b2beab; font-size: 13px; line-height: 1.85; }
+.portfolio-page .folio-study-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: auto; padding-top: 16px; border-top: 1px solid #3c4637; }
+.portfolio-page .folio-study-links a { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; color: #d2dfc7; font-size: 12px; }
+.portfolio-page .folio-study-links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+.portfolio-page .folio-study-links a[href*="vercel.app"] { color: #1d2a19; background: #d2dfc7; padding: 0 12px; border-radius: 4px; }
+@media(max-width:767px) {
+  .portfolio-page .folio-study-grid { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .portfolio-page .folio-study { padding: 24px; }
+  .portfolio-page .folio-main > section.folio-studies { margin-top: 56px; padding-top: 34px; }
+}
