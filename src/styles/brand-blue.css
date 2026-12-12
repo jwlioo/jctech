@@ -827,8 +827,7 @@ header.site-header .mobile-navigation nav > a.mobile-navigation-cta:hover { back
 /* Product cards: clear depth, calm hover response, readable product hierarchy. */
 .product-cards { gap: 20px; }
 .product-card { isolation: isolate; border-radius: 18px; background: linear-gradient(155deg, #fff 0%, #fbfdff 100%); box-shadow: 0 16px 36px #17365b12, 0 3px 9px #17365b08; transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, border-color .28s ease, background .28s ease; }
-.product-card::before { z-index: 2; right: auto; width: 44px; height: 3px; border-radius: 0 0 4px 0; transition: width .3s ease; }
-.product-card:hover::before, .product-card:focus-within::before { width: 100%; }
+.product-card::before { content: none; }
 .product-card::after { position: absolute; z-index: -1; inset: 35% 0 0; border-radius: inherit; background: radial-gradient(ellipse at 50% 100%, #dcecff80, transparent 70%); content: ''; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
 .product-card > * { position: relative; z-index: 1; }
 .product-card:hover::after, .product-card:focus-within::after { opacity: 1; }
@@ -1234,3 +1233,13 @@ main > section.technology-capabilities.technology-capabilities--bento { display:
   .hero-section--blue .phone-figure--3d { width: 205px; }
   .hero-section--blue .phone-figure--3d .phone-chat { height: 165px; min-height: 165px; max-height: 165px; }
 }
+
+/* The text faces and progress share one JS timeline, including on mobile. */
+.hero-section--blue .hero-phrase-stage { will-change: auto; position: relative; display: inline-block; height: 1.65em; max-width: 100%; perspective: 700px; -webkit-perspective: 700px; vertical-align: top; }
+.hero-section--blue .hero-phrase-size { display: block; visibility: hidden; white-space: nowrap; line-height: 1.35; }
+.hero-section--blue .hero-phrase-cube { will-change: transform; opacity: 1; position: absolute; top: 0; right: 0; left: 0; height: 1.35em; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; transform: translateZ(-.675em) rotateX(0deg); }
+.hero-section--blue .hero-phrase-face { will-change: auto; position: absolute; inset: 0; display: flex; align-items: center; white-space: nowrap; backface-visibility: hidden; -webkit-backface-visibility: hidden; line-height: 1.35; }
+.hero-section--blue .hero-phrase-front { transform: rotateX(0deg) translateZ(.675em); }
+.hero-section--blue .hero-phrase-next { transform: rotateX(-90deg) translateZ(.675em); }
+.hero-section--blue .hero-phrase-progress { position: absolute; right: 0; bottom: 2px; left: 0; height: 3px; border-radius: 3px; background: linear-gradient(90deg,#137be5,#25d1ec); transform-origin: left center; transform: scaleX(1); }
+.product-card-details > summary { display: none; }

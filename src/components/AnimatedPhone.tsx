@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { BatteryFull, Signal, Wifi, Check, ChevronLeft, MoreHorizontal, Plus, Send } from "lucide-react";
+import { BatteryFull, Signal, Wifi, Check, ChevronLeft, MoreHorizontal, Plus, Send, Pause, Play } from "lucide-react";
 
 const messages = [
   { from: "client", text: "Oi! Quero organizar o atendimento da minha empresa.", time: "10:32" },
@@ -18,14 +18,15 @@ export function AnimatedPhone({ title = "Intelligence" }: { title?: string }) {
   const [pageVisible, setPageVisible] = useState(true);
   const [count, setCount] = useState(1);
   const [typing, setTyping] = useState(false);
-  const running = visible && pageVisible;
+  const [paused, setPaused] = useState(false);
+  const running = visible && pageVisible && !paused;
 
   useEffect(() => {
     const phone = phoneRef.current;
     const pose = phone?.querySelector<HTMLElement>(".phone-pose");
     if (!phone || !pose) return;
     const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
+      if (event.pointerType !== "mouse" || !matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const bounds = phone.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width - 0.5;
       const y = (event.clientY - bounds.top) / bounds.height - 0.5;
@@ -120,6 +121,7 @@ export function AnimatedPhone({ title = "Intelligence" }: { title?: string }) {
       </div></div>
       <div className="phone-input" aria-hidden="true"><Plus size={16} /><span>Mensagem</span><Send size={14} /></div><div className="phone-home" aria-hidden="true" />
     </div></div></div></div>
+    <figcaption className="phone-demo-caption"><button type="button" aria-label={paused ? "Retomar conversa de demonstração" : "Pausar conversa de demonstração"} aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? <Play size={12} /> : <Pause size={12} />}<span>{paused ? "Retomar" : "Pausar"}</span></button></figcaption>
     <ol className="sr-only" aria-label="Exemplo ilustrativo de conversa com IA">{messages.map((message, index) => <li key={index}>{message.from === "team" ? "Assistente de IA" : "Cliente"}: {message.text}</li>)}</ol>
   </figure>;
 }

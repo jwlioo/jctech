@@ -139,8 +139,8 @@ export function HeroNetworkScene() {
       motion.kill();
       nodeGeometry.dispose();
       linesGeometry.dispose();
-      (network.children[0] as THREE.Points).material.dispose();
-      (network.children[1] as THREE.LineSegments).material.dispose();
+      (network.children[0] as THREE.Points<THREE.BufferGeometry, THREE.PointsMaterial>).material.dispose();
+      (network.children[1] as THREE.LineSegments<THREE.BufferGeometry, THREE.LineBasicMaterial>).material.dispose();
       hub.geometry.dispose();
       hub.material.dispose();
       renderer.dispose();

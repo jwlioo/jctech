@@ -5,6 +5,7 @@ import { scrollToSection } from "@/lib/scroll";
 
 import appCss from "../styles.css?url";
 import brandCss from "../styles/brand-blue.css?url";
+import mobileCss from "../styles/mobile.css?url";
 
 function NotFoundComponent() {
   return (
@@ -56,6 +57,7 @@ export const Route = createRootRoute({
         rel: "stylesheet",
         href: brandCss,
       },
+      { rel: "stylesheet", href: mobileCss },
     ],
   }),
   shellComponent: RootShell,

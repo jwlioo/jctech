@@ -1,77 +1,87 @@
-import { useEffect, useRef, useState } from "react";
-import { animate, stagger } from "animejs";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { animate } from "animejs";
 import { AnimatedPhone } from "@/components/AnimatedPhone";
 
 const rotatingPhrases = ["sua empresa", "seu atendimento", "seu time"];
 
 export function HeroSection() {
-  const headlineRef = useRef<HTMLHeadingElement>(null);
-  const phraseRef = useRef<HTMLSpanElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const [phraseIndex, setPhraseIndex] = useState(0);
+  const cubeRef = useRef<HTMLSpanElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
+  const [rotatorActive, setRotatorActive] = useState(true);
 
   useEffect(() => {
-    const headline = headlineRef.current;
-    if (!headline || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const copy = headline.closest(".hero-copy");
-    const phone = headline.closest(".hero-layout")?.querySelector(".hero-visual");
-    if (copy) animate(copy, { opacity: [0, 1], translateX: [-34, 0], duration: 850, ease: "out(4)" });
-    if (phone) animate(phone, { opacity: [0, 1], translateY: [38, 0], scale: [.96, 1], delay: 160, duration: 1050, ease: "out(4)" });
-    animate(headline.querySelectorAll(".hero-title-letter"), {
-      opacity: [0, 1],
-      translateY: [".42em", "0em"],
-      rotateX: ["-45deg", "0deg"],
-      delay: stagger(48),
-      duration: 680,
-      ease: "out(4)",
+    const section = sectionRef.current;
+    if (!section || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const mobile = matchMedia("(max-width: 900px)").matches;
+    const animations: ReturnType<typeof animate>[] = [];
+    const copy = section.querySelector(".hero-copy");
+    if (copy) animations.push(animate(copy, { opacity: [0, 1], translateY: [mobile ? 12 : 20, 0], duration: 600, ease: "out(3)" }));
+    const visual = section.querySelector(".hero-visual");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        animations.push(animate(entry.target, { opacity: [0, 1], translateY: [16, 0], duration: 650, ease: "out(3)" }));
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: .15 });
+    if (visual) observer.observe(visual);
+    return () => { observer.disconnect(); animations.forEach(animation => animation.pause()); };
+  }, []);
+
+  useEffect(() => {
+    const phrase = sectionRef.current?.querySelector(".hero-rotating-line");
+    if (!phrase) return;
+    let onScreen = true;
+    const updateVisibility = () => setRotatorActive(onScreen && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; updateVisibility(); });
+    observer.observe(phrase);
+    updateVisibility();
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", updateVisibility); };
+  }, []);
+
+  useLayoutEffect(() => {
+    const cube = cubeRef.current;
+    const progress = progressRef.current;
+    if (!cube || !progress) return;
+    cube.style.transform = "translateZ(-.675em) rotateX(0deg)";
+    cube.dataset.turning = "false";
+    progress.style.transform = "scaleX(0)";
+    if (!rotatorActive) return;
+    const next = () => setPhraseIndex(index => (index + 1) % rotatingPhrases.length);
+    let cancelled = false;
+    let turn: ReturnType<typeof animate> | undefined;
+    const fill = animate(progress, {
+      scaleX: [0, 1], duration: 2200, ease: "linear",
+      onComplete: () => {
+        if (cancelled) return;
+        cube.dataset.turning = "true";
+        turn = animate(cube, { rotateX: [0, 90], duration: 1000, ease: "inOut(3)", onComplete: () => { if (!cancelled) next(); } });
+      },
     });
-  }, []);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let active = true;
-    let timer = 0;
-    const showNext = () => {
-      timer = window.setTimeout(() => {
-        const current = phraseRef.current;
-        if (!current) return;
-        animate(current, {
-          opacity: [1, 0], translateY: [0, -9], duration: 220, ease: "in(2)",
-          onComplete: () => {
-            if (!active) return;
-            setPhraseIndex((index) => (index + 1) % rotatingPhrases.length);
-            requestAnimationFrame(() => {
-              if (!active || !phraseRef.current) return;
-              animate(phraseRef.current, {
-                opacity: [0, 1], translateY: [10, 0], duration: 420, ease: "out(3)", onComplete: showNext,
-              });
-            });
-          },
-        });
-      }, 2500);
-    };
-    showNext();
-    return () => { active = false; window.clearTimeout(timer); };
-  }, []);
+    return () => { cancelled = true; fill.pause(); turn?.pause(); };
+  }, [phraseIndex, rotatorActive]);
 
   return (
-    <section className="hero-section hero-section--blue" aria-labelledby="hero-title">
+    <section ref={sectionRef} className="hero-section hero-section--blue" aria-labelledby="hero-title">
       <div className="hero-layout hero-layout--blue">
         <div className="hero-copy">
-          <h1 id="hero-title" ref={headlineRef} aria-label="Acelere.">
-            {Array.from("Acelere.").map((letter, index) => (
-              <span className="hero-title-letter" aria-hidden="true" key={`${letter}-${index}`}>{letter}</span>
-            ))}
-          </h1>
+          <h1 id="hero-title">Acelere.</h1>
           <p className="hero-rotating-line" aria-label="Sua empresa, seu atendimento ou seu time">
-            <span ref={phraseRef} aria-hidden="true"><span className="hero-rotating-word" key={phraseIndex}>{rotatingPhrases[phraseIndex]}</span></span>
+            <span className="hero-phrase-stage" aria-hidden="true">
+              <span className="hero-phrase-size">seu atendimento</span>
+              <span ref={cubeRef} className="hero-phrase-cube">
+                <span className="hero-phrase-face hero-phrase-front">{rotatingPhrases[phraseIndex]}</span>
+                <span className="hero-phrase-face hero-phrase-next">{rotatingPhrases[(phraseIndex + 1) % rotatingPhrases.length]}</span>
+              </span>
+              <span ref={progressRef} className="hero-phrase-progress" />
+            </span>
           </p>
-          <div className="hero-intro">
-            <p>Atendimento e vendas no ritmo do seu negócio. Conecte conversas, oportunidades e automações em uma operação que acompanha a sua equipe.</p>
-          </div>
+          <div className="hero-intro"><p>Atendimento e vendas no ritmo do seu negócio. Conecte conversas, oportunidades e automações em uma operação que acompanha a sua equipe.</p></div>
         </div>
-        <aside className="hero-visual" aria-label="Demonstração interativa do atendimento no celular">
-          <div className="hero-phone"><AnimatedPhone title="Intelligence" /></div>
-        </aside>
+        <aside className="hero-visual" aria-label="Demonstração do atendimento no celular"><div className="hero-phone"><AnimatedPhone title="Intelligence" /></div></aside>
       </div>
     </section>
   );
